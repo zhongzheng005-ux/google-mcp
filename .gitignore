@@ -1,0 +1,23 @@
+# 依赖
+node_modules/
+
+# OAuth 客户端凭据（client id / client secret）—— 绝不入库
+config.json
+
+# 授权后的 token（access_token / refresh_token）—— 绝不入库
+.state/
+*.token.json
+token.json
+
+# 截图落盘目录
+shots/
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 环境变量
+.env
+.env.*

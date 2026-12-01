@@ -1,0 +1,17 @@
+{
+  "name": "google-workspace-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Google Workspace (Gmail + Drive + Calendar) MCP server over stdio",
+  "main": "server.js",
+  "bin": { "google-workspace-mcp": "server.js" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "verify": "node verify.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0"
+  }
+}
