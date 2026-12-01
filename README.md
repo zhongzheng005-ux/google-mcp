@@ -1,10 +1,10 @@
-﻿# Google MCP（google-mcp）
+# Google MCP（google-mcp）
 
 一个叫 **Google MCP** 的自研 stdio 服务器，三块能力合一体：
 
 1. **GitHub 只读桥接**：把原 github-mcp 的仓库/Issue/PR/提交/代码搜索等只读能力直接融进来（`github_*` 前缀，19 个工具），需 `GITHUB_TOKEN`。
 2. **Google Workspace**：Gmail + Drive + Calendar，OAuth2 个人账号授权，零第三方依赖（只用 `@modelcontextprotocol/sdk` + Node 内置模块）。
-3. **浏览器式工具（对标 Edge MCP）**：复用 edge-mcp 的 CDP 引擎，开标签/导航/读页/查找/点击/输入/截图/eval/网络/存储，**独立浏览器实例（端口 9333）**，与 Edge MCP 的 9222 互不干扰。
+3. **浏览器式工具（对标 Edge MCP）**：内置同源 CDP 引擎（`vendor/edge/`，随仓库自带，单独 clone 即可跑），开标签/导航/读页/查找/点击/输入/截图/eval/网络/存储，**独立浏览器实例（端口 9333）**，与 Edge MCP 的 9222 互不干扰。
 
 > **浏览器选择器（重要）**：Edge MCP 和 Google MCP 都能做浏览器操作。两者的 `browser_pick` 工具会返回 `question + options`，模型必须原样用 `ask_user_question` 弹给用户选「Edge MCP」还是「Google MCP」，按选择调用 `edge_*` 或 `google_*`，不要替用户选。
 

@@ -10,11 +10,12 @@
  *   - google 默认调试端口 9333（可用 GOOGLE_BROWSER_PORT 覆盖）。
  * 这样「用哪个浏览器 MCP」才是一个真实的选择，而不是同一个实例的两个名字。
  *
- * 这两个目录都是本仓库自带的自研服务器（F:/dsh-mcp 下），兄弟目录相对引用即可。
+ * 这两个目录都是本仓库自带的自研服务器，引擎实现已内联在 vendor/edge/ 下
+ * （与 edge-mcp 同源，复制而非软链，保证单独 clone 本仓库也能跑）。
  */
 
-import { CdpBrowser } from '../../../edge-mcp/src/lib/browser.js'
-import * as P from '../../../edge-mcp/src/lib/pages.js'
+import { CdpBrowser } from '../../vendor/edge/browser.js'
+import * as P from '../../vendor/edge/pages.js'
 
 export { P }
 

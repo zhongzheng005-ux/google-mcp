@@ -8,6 +8,8 @@ import { createConfirmStore } from './src/tools.js'
 import { buildBrowserTools } from './src/browser-tools.js'
 import { buildGitHubTools } from './src/github-tools.js'
 import { createRuntimeContext, INSTRUCTIONS, SERVER_NAME, SERVER_VERSION } from './server.js'
+import os from 'node:os'
+import path from 'node:path'
 
 const problems = []
 
@@ -37,11 +39,12 @@ for (const need of ['github_status', 'github_get_repository', 'github_list_commi
 }
 if (!INSTRUCTIONS.includes('github_')) problems.push('INSTRUCTIONS 未提及 GitHub 工具')
 
-// 用隔离 env 组装 ctx（不碰真实凭据）
+// 用隔离 env 组装 ctx（不碰真实凭据）：路径全指向临时目录里必然不存在的文件
+const tmp = os.tmpdir()
 const ctx = createRuntimeContext({
   env: {
-    GOOGLE_MCP_CONFIG: 'F:/dsh-mcp/google-mcp/__verify_missing__.json',
-    GOOGLE_MCP_TOKEN_FILE: 'F:/dsh-mcp/google-mcp/.state/__verify_token.json',
+    GOOGLE_MCP_CONFIG: path.join(tmp, '__google_mcp_verify_missing__.json'),
+    GOOGLE_MCP_TOKEN_FILE: path.join(tmp, '__google_mcp_verify_token__.json'),
   },
 })
 if (!ctx.config || !ctx.oauth || !ctx.api || !ctx.github || !ctx.confirmStore || !ctx.browser) problems.push('运行时 ctx 组装失败')
