@@ -8,6 +8,27 @@
 
 > **浏览器选择器（重要）**：Edge MCP 和 Google MCP 都能做浏览器操作。两者的 `browser_pick` 工具会返回 `question + options`，模型必须原样用 `ask_user_question` 弹给用户选「Edge MCP」还是「Google MCP」，按选择调用 `edge_*` 或 `google_*`，不要替用户选。
 
+## 下载 / 安装
+
+两种方式任选其一：
+
+```bash
+# 1. Git clone（推荐，方便后续更新）
+git clone https://github.com/zhongzheng005-ux/google-mcp.git
+cd google-mcp
+npm install
+```
+
+不想装 Git 就直接下 ZIP：打开 [google-mcp 仓库](https://github.com/zhongzheng005-ux/google-mcp)，
+点右上角绿色 **Code** → **Download ZIP**；也可直接访问 ZIP 直链：
+
+```
+https://github.com/zhongzheng005-ux/google-mcp/archive/refs/heads/main.zip
+```
+
+解压后进入目录执行 `npm install` 即可。CDP 引擎已随仓库自带（`vendor/edge/`），单独 clone 就能跑；
+但 Google Workspace 和 GitHub 桥接还需要按下方「配置（一次性）」提供凭据。运行需要 Node.js 18+。
+
 ## 能力
 
 | 类别 | 工具 | 说明 |
